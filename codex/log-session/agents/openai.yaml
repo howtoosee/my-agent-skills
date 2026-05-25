@@ -1,0 +1,4 @@
+interface:
+  display_name: "Log Session"
+  short_description: "Write structured project session logs"
+  default_prompt: "Use $log-session to record what was done in this work session."
