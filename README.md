@@ -3,23 +3,28 @@
 Portable AI-agent skills for common development workflows.
 
 This repository keeps reusable skill definitions that can be installed into
-different coding-agent environments. Skills are maintained in parallel for
-Codex and Claude Code:
+different coding-agent environments. The top-level folders are skills; each
+skill can contain agent-specific variants:
 
 ```text
 .
-+-- claude/
-|   +-- log-session/
-|   +-- repomix-read/
-|   +-- ...
-+-- codex/
-    +-- log-session/
-    +-- repomix-read/
-    +-- ...
++-- log-session/
+|   +-- README.md
+|   +-- codex/
+|   |   +-- SKILL.md
+|   +-- claude/
+|       +-- SKILL.md
++-- repomix-read/
+|   +-- README.md
+|   +-- codex/
+|   |   +-- SKILL.md
+|   +-- claude/
+|       +-- SKILL.md
++-- ...
 ```
 
-Each skill directory contains a `SKILL.md` file with agent-specific metadata
-and instructions.
+Each agent variant contains its own `SKILL.md` with the metadata and
+instructions expected by that agent.
 
 ## Current Examples
 
@@ -48,25 +53,26 @@ first, then opening individual files only after the important paths are known.
 
 - `codex/`: skill definitions formatted for Codex.
 - `claude/`: skill definitions formatted for Claude Code.
-- `*/<skill-name>/SKILL.md`: one reusable skill definition.
+- `<skill-name>/README.md`: short human-facing summary of the skill.
+- `<skill-name>/<agent>/SKILL.md`: agent-specific skill definition.
 
 ## Usage
 
-Copy or sync the relevant skill directories into the skill location used by
-your agent:
+Copy or sync the relevant agent variant into the skill location used by your
+agent:
 
-- Codex skills: use the directories under `codex/`.
-- Claude Code skills: use the directories under `claude/`.
+- Codex skills: use `<skill-name>/codex/`.
+- Claude Code skills: use `<skill-name>/claude/`.
 
-For example, the Codex versions can be installed into a Codex skills directory
-such as:
+For example, install the Codex `log-session` variant with:
 
 ```bash
-cp -R codex/log-session codex/repomix-read ~/.codex/skills/
+mkdir -p ~/.codex/skills/log-session
+cp log-session/codex/SKILL.md ~/.codex/skills/log-session/SKILL.md
 ```
 
-The Claude Code versions can be copied into the appropriate Claude skills
-location for your setup.
+Copy any companion files from the same agent variant directory if a skill has
+them.
 
 ## Maintenance Notes
 
