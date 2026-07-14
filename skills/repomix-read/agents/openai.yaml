@@ -1,0 +1,4 @@
+interface:
+  display_name: "Repomix Read"
+  short_description: "Read large repos through repomix packs."
+  default_prompt: "Use $repomix-read to pack and read this repository before summarizing its architecture."
