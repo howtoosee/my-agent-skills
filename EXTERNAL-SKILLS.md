@@ -4,7 +4,7 @@ Third-party skills are **not vendored** under `skills/` so they don't go stale.
 Instead, they are installed and updated through the [`skills` CLI](https://github.com/vercel-labs/skills), which tracks each skill's source repo in `~/.agents/.skill-lock.json`.
 
 Only first-party skills authored/maintained here live under `skills/`:
-`anti-defensive-writing`, `fable5`, `orchestrator`, `repomix-read`, and `research-paper-writing`.
+`anti-defensive-writing` and `research-paper-writing` (retired skills live under `archive/`).
 
 ## Keep Everything Updated
 

@@ -8,12 +8,12 @@ Portable collection of the AI-agent skills I use across Antigravity, Claude Code
 .
 ├── skills/                     # Active first-party skills (installed by ./install.sh)
 │   ├── anti-defensive-writing/
-│   ├── fable5/
-│   ├── orchestrator/
-│   ├── repomix-read/
 │   └── research-paper-writing/
 ├── archive/                    # Retired first-party skills (NOT on the install path)
-│   └── log-session/
+│   ├── fable5/
+│   ├── log-session/
+│   ├── orchestrator/
+│   └── repomix-read/
 ├── EXTERNAL-SKILLS.md          # Curated third-party skills managed via `npx skills`
 ├── install.sh                  # Symlinks skills/* into .agents, Claude Code, and Codex
 ├── update.sh                   # Updates third-party skills via `npx skills update -g`
@@ -23,9 +23,6 @@ Portable collection of the AI-agent skills I use across Antigravity, Claude Code
 ## Active First-Party Skills
 
 - **`anti-defensive-writing`** — Removes unnecessary caveats, hedges, and apology framing while preserving real scope and methodological limits.
-- **`fable5`** — Operating discipline for hard, multi-step tasks: decomposition, evidence-based verification, and step-boundary decisions.
-- **`orchestrator`** — Lightweight delegation, model-family pairing (GPT / Claude / Gemini), and agent-budget guardrails.
-- **`repomix-read`** — Guides agents to inspect whole repositories via `repomix` before diving into individual files.
 - **`research-paper-writing`** — Section structure, paragraph flow, and reviewer-facing polish for ML/CV/NLP papers.
 
 ## Install

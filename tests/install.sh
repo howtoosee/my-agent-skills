@@ -61,8 +61,16 @@ HOME="$install_home" "$package_dir/install.sh" --sync-external >/dev/null
 [ -f "$install_home/.codex/skills/ext-sample/SKILL.md" ]
 
 # Verify atomic preflight refuses to overwrite real non-symlink directories
+conflict_skill=""
+for skill_dir in "$skills_dir"/*; do
+    [ -d "$skill_dir" ] || continue
+    conflict_skill=${skill_dir##*/}
+    break
+done
+[ -n "$conflict_skill" ]
+
 conflict_home="$sandbox/conflict-home"
-conflict_path="$conflict_home/.claude/skills/fable5"
+conflict_path="$conflict_home/.claude/skills/$conflict_skill"
 mkdir -p -- "$conflict_path"
 printf 'keep\n' > "$conflict_path/sentinel"
 
@@ -72,7 +80,7 @@ if HOME="$conflict_home" "$package_dir/install.sh" >"$sandbox/conflict.log" 2>&1
 fi
 
 [ "$(cat "$conflict_path/sentinel")" = 'keep' ]
-[ ! -e "$conflict_home/.agents/skills/fable5" ]
-[ ! -e "$conflict_home/.codex/skills/fable5" ]
+[ ! -e "$conflict_home/.agents/skills/$conflict_skill" ]
+[ ! -e "$conflict_home/.codex/skills/$conflict_skill" ]
 
 printf 'Installer checks passed for %s skills and 3 agent roots.\n' "$skill_count"
