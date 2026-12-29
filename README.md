@@ -8,6 +8,8 @@ Portable collection of the AI-agent skills I use across Antigravity, Claude Code
 .
 ├── skills/                     # Active first-party skills (installed by ./install.sh)
 │   ├── anti-defensive-writing/
+│   ├── paper-writing-guidelines/
+│   ├── papervizagent/
 │   └── research-paper-writing/
 ├── archive/                    # Retired first-party skills (NOT on the install path)
 │   ├── fable5/
@@ -23,6 +25,8 @@ Portable collection of the AI-agent skills I use across Antigravity, Claude Code
 ## Active First-Party Skills
 
 - **`anti-defensive-writing`** — Removes unnecessary caveats, hedges, and apology framing while preserving real scope and methodological limits.
+- **`paper-writing-guidelines`** — End-to-end paper writing standards covering LaTeX/Overleaf workflow, top-down structure, four-stage Introduction narrative, prose style, publication figures/tables, and submission checklists.
+- **`papervizagent`** — Generates and iteratively refines publication-quality academic diagrams and statistical plots via the PaperVizAgent (PaperBanana) Planner/Stylist/Visualizer/Critic pipeline.
 - **`research-paper-writing`** — Section structure, paragraph flow, and reviewer-facing polish for ML/CV/NLP papers.
 
 ## Install
@@ -47,7 +51,7 @@ To also mirror real third-party skill directories from `~/.agents/skills` into `
 
 ## External Skills
 
-Third-party skills (`mattpocock/skills`, `microsoft/ResearchStudio`, `SimpleEnglish`, `STC`, `i-have-adhd`, `find-skills`) are not vendored here — see [EXTERNAL-SKILLS.md](./EXTERNAL-SKILLS.md) for curated install commands and run `./update.sh` to keep them updated.
+Third-party skills (`mattpocock/skills`, `microsoft/ResearchStudio`, `SimpleEnglish`, `STC`, `i-have-adhd`, `find-skills`, `uditgoenka/autoresearch`) are not vendored here — see [EXTERNAL-SKILLS.md](./EXTERNAL-SKILLS.md) for curated install commands and run `./update.sh` to keep them updated.
 
 ## Test
 

@@ -4,7 +4,7 @@ Third-party skills are **not vendored** under `skills/` so they don't go stale.
 Instead, they are installed and updated through the [`skills` CLI](https://github.com/vercel-labs/skills), which tracks each skill's source repo in `~/.agents/.skill-lock.json`.
 
 Only first-party skills authored/maintained here live under `skills/`:
-`anti-defensive-writing` and `research-paper-writing` (retired skills live under `archive/`).
+`anti-defensive-writing`, `paper-writing-guidelines`, `papervizagent`, and `research-paper-writing` (retired skills live under `archive/`).
 
 ## Keep Everything Updated
 
@@ -25,6 +25,7 @@ Requires Node (`npx`). All commands install **globally** (`-g`) across agents (`
 | `daimonia-ai/STC-Simplified-Technical-Chinese` | `stc` | `npx -y skills add daimonia-ai/STC-Simplified-Technical-Chinese -g -a '*' -y` |
 | `ayghri/i-have-adhd` | `i-have-adhd` | `npx -y skills add ayghri/i-have-adhd -g -a '*' -y` |
 | `vercel-labs/skills` | `find-skills` | `npx -y skills add vercel-labs/skills -g -a '*' -y -s find-skills` |
+| `uditgoenka/autoresearch` | `autoresearch` | `npx -y skills add uditgoenka/autoresearch -g -a '*' -y -s autoresearch` |
 
 After installing external skills, run `./install.sh --sync-external` to ensure every skill in `~/.agents/skills` is linked into both `~/.claude/skills` and `~/.codex/skills`.
 
