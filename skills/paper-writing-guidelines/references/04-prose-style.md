@@ -11,6 +11,7 @@ This guide governs all prose in standalone conference and journal papers: abstra
 ## 4.2 Sentence Craft
 
 - **Length:** Aim for 15–25 words on average, mixing short and medium sentences for rhythm. Longer sentences are acceptable only for formal definitions, conditions, or citation lists.
+- **Variety:** Vary sentence structure across consecutive sentences. At most two consecutive sentences may share the same syntactic pattern or opening structure (e.g., plain Subject--Verb--Object, repeated prepositional openers, or repeated `"It ..."` / `"This [noun] ..."` leads). Mix simple declaratives with fronted conditions, contrasts, cause-effect clauses, or appositives so one-idea sentences stay direct without sounding flat or mechanical.
 - **Split a sentence when it contains:**
   - a finding, its cause, and its consequence in one clause;
   - a trailing `, -ing` participial clause that adds a new idea (*", reducing ..."*, *", confirming ..."*, *", highlighting ..."*);
