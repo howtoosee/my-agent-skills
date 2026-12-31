@@ -10,12 +10,12 @@ description: >-
 
 # PaperVizAgent (PaperBanana) for agy
 
-This skill runs the **PaperVizAgent** (formerly PaperBanana) workflow directly inside `agy` using the official style guides and prompts installed at `/home/xihao/repository/papervizagent`, with no external Gemini API key required.
+This skill runs the **PaperVizAgent** (formerly PaperBanana) workflow directly inside `agy` with no external Gemini API key required. Mode 1 uses the bundled `style_guides/` directory relative to this skill (`skills/papervizagent/style_guides/` relative to `install.sh`). Mode 2 uses a sibling `../papervizagent` checkout relative to `install.sh` (or `PAPERVIZAGENT_DIR` if overridden).
 
 ## Choose Execution Mode
 
 1. **Native `agy` Pipeline (Default, Recommended)**: Execute the Planner -> Stylist -> Visualizer -> Critic loop directly in this `agy` session using `image-generator` (for diagrams) or `matplotlib` (for statistical plots), and `read_file` for visual critique.
-2. **Streamlit Demo / Batch CLI**: Launch the PaperVizAgent app backed by `agy -p` (configured in `/home/xihao/repository/papervizagent/configs/model_config.yaml`).
+2. **Streamlit Demo / Batch CLI**: Launch the PaperVizAgent app backed by `agy -p` (configured in `configs/model_config.yaml` inside `../papervizagent` relative to `install.sh`, or `$PAPERVIZAGENT_DIR`).
 
 ---
 
@@ -35,9 +35,9 @@ Draft a detailed, unambiguous visual specification of the figure:
 - **For plots**: Explicitly map every variable to visual channels (x, y, hue, marker), enumerate all real data points to plot, and specify exact HEX colors, font sizes, line widths, grid style, and legend placement.
 
 ### Step 2: Stylist
-Read the official NeurIPS 2025 style guide before finalizing the specification:
-- Diagrams: `/home/xihao/repository/papervizagent/style_guides/neurips2025_diagram_style_guide.md`
-- Plots: `/home/xihao/repository/papervizagent/style_guides/neurips2025_plot_style_guide.md`
+Read the bundled NeurIPS 2025 style guide (relative to this skill directory; `skills/papervizagent/style_guides/` relative to `install.sh`) before finalizing the specification:
+- Diagrams: [style_guides/neurips2025_diagram_style_guide.md](style_guides/neurips2025_diagram_style_guide.md)
+- Plots: [style_guides/neurips2025_plot_style_guide.md](style_guides/neurips2025_plot_style_guide.md)
 
 Refine the Planner specification to apply the style guide:
 - Preserve all semantic content, logic, and technical icons (e.g., snowflake = frozen, flame = trainable).
@@ -72,19 +72,19 @@ After each render:
 
 ## Mode 2: Standalone PaperVizAgent App / CLI (via `agy -p`)
 
-PaperVizAgent at `/home/xihao/repository/papervizagent` is pre-configured to route Gemini calls through `agy -p` (no `GOOGLE_API_KEY` or GCP ADC needed).
+Run PaperVizAgent from a sibling `../papervizagent` checkout relative to `install.sh` (the `agent-skills` root), or set `PAPERVIZAGENT_DIR` to point to another checkout. When configured to route Gemini calls through `agy -p`, no `GOOGLE_API_KEY` or GCP ADC is needed.
 
-- **Configuration**: `/home/xihao/repository/papervizagent/configs/model_config.yaml`
+- **Configuration**: `configs/model_config.yaml` inside `${PAPERVIZAGENT_DIR:-../papervizagent}`
   - `defaults.model_name: "agy:gemini-4-neon-medium"`
   - `defaults.image_model_name: "agy:image"`
-- **Launch Streamlit Demo**:
+- **Launch Streamlit Demo** (run from the `agent-skills` root containing `install.sh`):
   ```bash
-  cd /home/xihao/repository/papervizagent
+  cd "${PAPERVIZAGENT_DIR:-../papervizagent}"
   conda run -n papervizagent streamlit run demo.py
   ```
-- **Run CLI**:
+- **Run CLI** (run from the `agent-skills` root containing `install.sh`):
   ```bash
-  cd /home/xihao/repository/papervizagent
+  cd "${PAPERVIZAGENT_DIR:-../papervizagent}"
   conda run -n papervizagent python main.py --task_name diagram --exp_mode demo_full --retrieval_setting none
   ```
 - **Override model**: Pass `--model_name agy:gemini-4-neon-high` or set `AGY_MODEL=gemini-4-neon-high`.
