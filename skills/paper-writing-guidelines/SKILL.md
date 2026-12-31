@@ -25,3 +25,7 @@ Load only the reference file(s) needed for the current task:
 | Drafting or polishing prose, numbers, citations | [references/04-prose-style.md](references/04-prose-style.md) | Sentence and paragraph craft, anti-defensive phrasing, banned patterns, numbers, and citations |
 | Creating or auditing figures and tables | [references/05-figures-and-tables.md](references/05-figures-and-tables.md) | Diagram spec, Helvetica/Nimbus Sans font rules, PaperVizAgent workflow, plots, tables, captions, and layout |
 | Stage gates and pre-submission checks | [references/06-checklists.md](references/06-checklists.md) | Copyable gates for pre-draft planning, section editing, figures, multi-pass audits, and submission |
+| Adversarial self-review & claim-evidence audit | [references/07-adversarial-review.md](references/07-adversarial-review.md) | Five rejection dimensions, 24-question end-of-draft self-review, and optional claim-evidence map |
+| Section drafting templates, flow check & examples | [references/08-section-templates.md](references/08-section-templates.md) | Optional section skeletons, reverse-outline flow check, module triad, and worked example bank |
+
+Guides `01`–`06` are authoritative; `07`–`08` and `references/examples/` are optional supplements and never override `01`–`06`.

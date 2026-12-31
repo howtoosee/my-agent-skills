@@ -9,13 +9,13 @@ Portable collection of the AI-agent skills I use across Antigravity, Claude Code
 ├── skills/                     # Active first-party skills (installed by ./install.sh)
 │   ├── anti-defensive-writing/
 │   ├── paper-writing-guidelines/
-│   ├── papervizagent/
-│   └── research-paper-writing/
+│   └── papervizagent/
 ├── archive/                    # Retired first-party skills (NOT on the install path)
 │   ├── fable5/
 │   ├── log-session/
 │   ├── orchestrator/
-│   └── repomix-read/
+│   ├── repomix-read/
+│   └── research-paper-writing/
 ├── EXTERNAL-SKILLS.md          # Curated third-party skills managed via `npx skills`
 ├── install.sh                  # Symlinks skills/* into .agents, Claude Code, and Codex
 ├── update.sh                   # Updates third-party skills via `npx skills update -g`
@@ -25,9 +25,8 @@ Portable collection of the AI-agent skills I use across Antigravity, Claude Code
 ## Active First-Party Skills
 
 - **`anti-defensive-writing`** — Removes unnecessary caveats, hedges, and apology framing while preserving real scope and methodological limits.
-- **`paper-writing-guidelines`** — End-to-end paper writing standards covering LaTeX/Overleaf workflow, top-down structure, four-stage Introduction narrative, prose style, publication figures/tables, and submission checklists.
+- **`paper-writing-guidelines`** — End-to-end paper writing standards covering LaTeX/Overleaf workflow, top-down structure, four-stage Introduction narrative, prose style, publication figures/tables, submission checklists, and optional adversarial review and section templates (merged from `research-paper-writing`).
 - **`papervizagent`** — Generates and iteratively refines publication-quality academic diagrams and statistical plots via the PaperVizAgent (PaperBanana) Planner/Stylist/Visualizer/Critic pipeline.
-- **`research-paper-writing`** — Section structure, paragraph flow, and reviewer-facing polish for ML/CV/NLP papers.
 
 ## Install
 
